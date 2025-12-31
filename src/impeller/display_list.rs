@@ -190,7 +190,14 @@ impl DisplayListBuilder {
         self
     }
 
+    /// Draw a line from points.
+    pub fn draw_line_points(&mut self, from: ImpellerPoint, to: ImpellerPoint, paint: &Paint) -> &mut Self {
+        unsafe { sys::ImpellerDisplayListBuilderDrawLine(self.raw, &from, &to, paint.raw()) };
+        self
+    }
+
     /// Draw a dashed line.
+    #[allow(clippy::too_many_arguments)]
     pub fn draw_dashed_line(
         &mut self,
         x1: f32,
@@ -203,6 +210,28 @@ impl DisplayListBuilder {
     ) -> &mut Self {
         let from = ImpellerPoint { x: x1, y: y1 };
         let to = ImpellerPoint { x: x2, y: y2 };
+        unsafe {
+            sys::ImpellerDisplayListBuilderDrawDashedLine(
+                self.raw,
+                &from,
+                &to,
+                on_length,
+                off_length,
+                paint.raw(),
+            )
+        };
+        self
+    }
+
+    /// Draw a dashed line from points.
+    pub fn draw_dashed_line_points(
+        &mut self,
+        from: ImpellerPoint,
+        to: ImpellerPoint,
+        on_length: f32,
+        off_length: f32,
+        paint: &Paint,
+    ) -> &mut Self {
         unsafe {
             sys::ImpellerDisplayListBuilderDrawDashedLine(
                 self.raw,

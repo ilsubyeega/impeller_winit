@@ -43,11 +43,6 @@ impl RenderTargetTexture {
         self.height
     }
     
-    /// Get the raw handle to the texture.
-    pub(crate) fn handle(&self) -> sys::ImpellerTexture {
-        self.handle
-    }
-    
     /// Create a surface backed by this texture for rendering.
     /// 
     /// After drawing to the returned surface, you can download the texture

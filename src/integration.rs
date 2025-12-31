@@ -57,13 +57,21 @@ mod vulkan_loader {
                 if fn_ptr.is_null() {
                     None
                 } else {
-                    Some(ProcAddrFn(unsafe { std::mem::transmute(fn_ptr) }))
+                    Some(ProcAddrFn(unsafe {
+                        std::mem::transmute::<*mut c_void, VkGetInstanceProcAddrFn>(fn_ptr)
+                    }))
                 }
             })
             .as_ref()
             .map(|p| p.0)
     }
 
+    /// Resolve a Vulkan function pointer by name.
+    ///
+    /// # Safety
+    ///
+    /// - `instance` must be a valid `VkInstance` handle or null for global functions.
+    /// - `name` must be a valid null-terminated C string containing the function name.
     pub unsafe extern "C" fn vulkan_proc_address(
         instance: *mut c_void,
         name: *const c_char,
@@ -117,6 +125,14 @@ pub mod wayland_surface {
         surface: *mut VkSurfaceKHR,
     ) -> VkResult;
 
+    /// Create a Vulkan surface from Wayland display and surface handles.
+    ///
+    /// # Safety
+    ///
+    /// - `vk_instance` must be a valid `VkInstance` handle.
+    /// - `wl_display` must be a valid `wl_display` pointer.
+    /// - `wl_surface` must be a valid `wl_surface` pointer.
+    /// - `vk_get_instance_proc_addr` must be a valid function pointer.
     pub unsafe fn create_wayland_surface(
         vk_instance: *mut c_void,
         wl_display: *mut c_void,
@@ -212,7 +228,8 @@ pub fn create_impeller_swapchain<W: HasWindowHandle + HasDisplayHandle + ?Sized>
     };
 
     // Create Impeller swapchain
-    let swapchain = VulkanSwapchain::new(&context, vk_surface)?;
+    // SAFETY: vk_surface is a valid VkSurfaceKHR handle created above
+    let swapchain = unsafe { VulkanSwapchain::new(&context, vk_surface)? };
 
     Ok((context, swapchain))
 }

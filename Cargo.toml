@@ -5,6 +5,10 @@ edition = "2021"
 authors = ["Impeller Winit Demo"]
 description = "Hello World app using Flutter's Impeller renderer with winit on Wayland"
 
+[features]
+default = []
+rust-texture = ["ash/linked"]
+
 [dependencies]
 # Winit from local path
 winit = { path = "third_party/winit/winit", default-features = false, features = ["wayland"] }
@@ -52,6 +56,11 @@ path = "src/main.rs"
 [[test]]
 name = "framebuffer_tests"
 path = "tests/framebuffer_tests.rs"
+
+[[test]]
+name = "rust_texture_tests"
+path = "tests/rust_texture_tests.rs"
+required-features = ["rust-texture"]
 
 [profile.release]
 opt-level = 3

@@ -87,8 +87,14 @@ impl VulkanSwapchain {
     /// Create a new swapchain from a VkSurfaceKHR.
     ///
     /// Ownership of the VkSurfaceKHR is transferred to Impeller.
-    pub fn new(context: &Context, vulkan_surface_khr: *mut c_void) -> Result<Self, String> {
-        let raw = unsafe { sys::ImpellerVulkanSwapchainCreateNew(context.raw(), vulkan_surface_khr) };
+    ///
+    /// # Safety
+    ///
+    /// - `vulkan_surface_khr` must be a valid `VkSurfaceKHR` handle.
+    /// - The caller must ensure the VkSurfaceKHR outlives any operations until
+    ///   ownership is transferred to Impeller.
+    pub unsafe fn new(context: &Context, vulkan_surface_khr: *mut c_void) -> Result<Self, String> {
+        let raw = sys::ImpellerVulkanSwapchainCreateNew(context.raw(), vulkan_surface_khr);
 
         if raw.is_null() {
             return Err("Failed to create Vulkan swapchain".to_string());
