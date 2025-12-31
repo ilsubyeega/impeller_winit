@@ -9,12 +9,14 @@ mod display_list;
 mod paint;
 mod path;
 mod surface;
+mod texture;
 
 pub use context::*;
 pub use display_list::*;
 pub use paint::*;
 pub use path::*;
 pub use surface::*;
+pub use texture::*;
 pub use sys::{
     ImpellerBlendMode, ImpellerBlurStyle, ImpellerClipOperation, ImpellerColor, ImpellerColorSpace,
     ImpellerDrawStyle, ImpellerFillType, ImpellerISize, ImpellerMatrix, ImpellerPixelFormat,

@@ -667,6 +667,28 @@ extern "C" {
     ) -> ImpellerTexture;
     pub fn ImpellerTextureRetain(texture: ImpellerTexture);
     pub fn ImpellerTextureRelease(texture: ImpellerTexture);
+    
+    // Render Target Texture (offscreen rendering)
+    pub fn ImpellerTextureCreateRenderTargetNew(
+        context: ImpellerContext,
+        size: *const ImpellerISize,
+    ) -> ImpellerTexture;
+    pub fn ImpellerTextureGetSize(
+        texture: ImpellerTexture,
+        size: *mut ImpellerISize,
+    ) -> bool;
+    pub fn ImpellerTextureDownloadContents(
+        context: ImpellerContext,
+        texture: ImpellerTexture,
+        buffer: *mut u8,
+        buffer_size: u64,
+    ) -> bool;
+    
+    // Surface from Render Target Texture
+    pub fn ImpellerSurfaceCreateRenderTargetTextureNew(
+        context: ImpellerContext,
+        texture: ImpellerTexture,
+    ) -> ImpellerSurface;
 
     // Color Sources
     pub fn ImpellerColorSourceRetain(color_source: ImpellerColorSource);

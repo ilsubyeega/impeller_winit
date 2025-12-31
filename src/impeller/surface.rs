@@ -13,6 +13,13 @@ pub struct Surface {
 unsafe impl Send for Surface {}
 
 impl Surface {
+    /// Create a Surface from a raw handle.
+    /// 
+    /// The handle must be valid and non-null. Ownership is transferred to the Surface.
+    pub(crate) fn from_raw(raw: sys::ImpellerSurface) -> Self {
+        Self { raw }
+    }
+    
     /// Create a surface by wrapping an OpenGL framebuffer object.
     ///
     /// The FBO must be complete. Impeller does not take ownership of the FBO.
