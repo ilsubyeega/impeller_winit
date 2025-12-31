@@ -1,0 +1,61 @@
+[package]
+name = "impeller_winit"
+version = "0.1.0"
+edition = "2021"
+authors = ["Impeller Winit Demo"]
+description = "Hello World app using Flutter's Impeller renderer with winit on Wayland"
+
+[dependencies]
+# Winit from local path
+winit = { path = "third_party/winit/winit", default-features = false, features = ["wayland"] }
+winit-wayland = { path = "third_party/winit/winit-wayland" }
+
+# Raw window handles
+raw-window-handle = "0.6"
+
+# Vulkan bindings
+ash = { version = "0.38", default-features = false, features = ["std", "debug"] }
+
+# Wayland client for creating VkSurfaceKHR
+wayland-client = "0.31"
+wayland-sys = { version = "0.31", features = ["client", "dlopen"] }
+
+# Image encoding for tests
+image = "0.25"
+png = "0.17"
+
+# Logging
+log = "0.4"
+env_logger = "0.11"
+
+# For libc functions
+libc = "0.2"
+
+# For animation timing
+instant = "0.1"
+
+[dev-dependencies]
+tempfile = "3"
+
+[build-dependencies]
+cc = "1.0"
+
+# Tell cargo where to find the library
+[package.metadata.impeller]
+lib_path = "third_party/flutter/engine/src/out/host_debug"
+header_path = "third_party/flutter/engine/src/flutter/impeller/toolkit/interop"
+
+[[bin]]
+name = "impeller_winit"
+path = "src/main.rs"
+
+[[test]]
+name = "framebuffer_tests"
+path = "tests/framebuffer_tests.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+
+[profile.dev]
+opt-level = 1
